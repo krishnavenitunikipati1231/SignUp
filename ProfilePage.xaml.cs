@@ -1,6 +1,6 @@
 using Microsoft.Maui.Controls;
 
-namespace SignupApp
+namespace Signup
 {
     [QueryProperty(nameof(Username), "username")]
     [QueryProperty(nameof(Email), "email")]

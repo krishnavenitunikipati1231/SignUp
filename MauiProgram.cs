@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace SignupApp
+namespace Signup
 {
     public static class MauiProgram
     {

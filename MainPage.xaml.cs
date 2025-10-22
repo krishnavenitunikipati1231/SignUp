@@ -1,6 +1,7 @@
 ﻿using Microsoft.Maui.Controls;
+using System.Text.RegularExpressions;
 
-namespace SignupApp
+namespace Signup
 {
     public partial class MainPage : ContentPage
     {
@@ -16,26 +17,48 @@ namespace SignupApp
             string password = passwordEntry.Text ?? "";
             string confirmPassword = confirmPasswordEntry.Text ?? "";
 
-            // Validate fields
+            // Validate empty fields
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(email) ||
                 string.IsNullOrEmpty(password) || string.IsNullOrEmpty(confirmPassword))
             {
-                errorLabel.Text = "Please fill in all fields.";
-                errorLabel.IsVisible = true;
+                ShowError("Please fill in all fields.");
                 return;
             }
 
+            // Validate email format
+            if (!Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+            {
+                ShowError("Please enter a valid email address.");
+                return;
+            }
+
+            // Check password match
             if (password != confirmPassword)
             {
-                errorLabel.Text = "Passwords do not match.";
-                errorLabel.IsVisible = true;
+                ShowError("Passwords do not match.");
+                return;
+            }
+
+            // Check password strength
+            if (password.Length < 6)
+            {
+                ShowError("Password must be at least 6 characters long.");
                 return;
             }
 
             errorLabel.IsVisible = false;
 
-            // Navigate to ProfilePage using absolute Shell route
+            // Show confirmation
+            await DisplayAlert("Success", "Signup completed successfully!", "OK");
+
+            // Navigate to ProfilePage using Shell route
             await Shell.Current.GoToAsync($"//profile?username={username}&email={email}");
+        }
+
+        private void ShowError(string message)
+        {
+            errorLabel.Text = message;
+            errorLabel.IsVisible = true;
         }
     }
 }

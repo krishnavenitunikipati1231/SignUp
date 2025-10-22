@@ -3,7 +3,7 @@
     x:Class="SignupApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:SignupApp">
+    xmlns:local="clr-namespace:Signup">
 
     <!-- Register both pages with unique routes -->
     <ShellContent Route="signup" ContentTemplate="{DataTemplate local:MainPage}" />

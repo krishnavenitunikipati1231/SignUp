@@ -1,4 +1,4 @@
-﻿namespace SignupApp
+﻿namespace Signup
 {
     public partial class App : Application
     {
